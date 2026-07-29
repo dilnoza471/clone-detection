@@ -1,0 +1,237 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    background: #0a0a0f;
+    color: #e0e0e0;
+    min-height: 100vh;
+    padding: 2rem;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    background: linear-gradient(135deg, #6c63ff, #ff6b6b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.subtitle {
+    color: #888;
+    margin-top: 0.5rem;
+}
+
+.input-section {
+    background: #1a1a2e;
+    border-radius: 12px;
+    padding: 1.5rem;
+    border: 1px solid #2a2a3e;
+}
+
+.controls {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+select {
+    padding: 0.5rem 1rem;
+    background: #2a2a3e;
+    color: #e0e0e0;
+    border: 1px solid #3a3a4e;
+    border-radius: 6px;
+    font-size: 0.9rem;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+button {
+    padding: 0.5rem 1.2rem;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+button.primary {
+    background: linear-gradient(135deg, #6c63ff, #5a52d5);
+    color: white;
+}
+
+button.primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(108, 99, 255, 0.4);
+}
+
+#detectOnlyBtn {
+    background: #2a2a3e;
+    color: #e0e0e0;
+}
+
+#reviewOnlyBtn {
+    background: #2a2a3e;
+    color: #e0e0e0;
+}
+
+#clearBtn {
+    background: #2a2a3e;
+    color: #ff6b6b;
+}
+
+textarea {
+    width: 100%;
+    min-height: 200px;
+    padding: 1rem;
+    background: #0a0a0f;
+    color: #e0e0e0;
+    border: 1px solid #2a2a3e;
+    border-radius: 6px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+    resize: vertical;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: #6c63ff;
+}
+
+.loading {
+    text-align: center;
+    padding: 2rem;
+}
+
+.spinner {
+    border: 4px solid #2a2a3e;
+    border-top: 4px solid #6c63ff;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 1rem;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.hidden {
+    display: none;
+}
+
+.results-section {
+    margin-top: 2rem;
+    background: #1a1a2e;
+    border-radius: 12px;
+    padding: 1.5rem;
+    border: 1px solid #2a2a3e;
+}
+
+.tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid #2a2a3e;
+    padding-bottom: 0.5rem;
+}
+
+.tab {
+    background: transparent;
+    color: #888;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 6px;
+}
+
+.tab:hover {
+    background: #2a2a3e;
+    color: #e0e0e0;
+}
+
+.tab.active {
+    background: #2a2a3e;
+    color: #6c63ff;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.clone-item {
+    background: #0a0a0f;
+    padding: 1rem;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+    border-left: 4px solid #6c63ff;
+}
+
+.clone-item .type {
+    font-weight: bold;
+    color: #6c63ff;
+}
+
+.clone-item .similarity {
+    color: #4ecdc4;
+}
+
+.issue-item {
+    background: #0a0a0f;
+    padding: 1rem;
+    border-radius: 6px;
+    margin-bottom: 0.5rem;
+    border-left: 4px solid #ff6b6b;
+}
+
+.issue-item .severity {
+    font-weight: bold;
+}
+
+.issue-item .severity.critical { color: #ff6b6b; }
+.issue-item .severity.high { color: #ff9f43; }
+.issue-item .severity.medium { color: #feca57; }
+.issue-item .severity.low { color: #48dbfb; }
+.issue-item .severity.info { color: #4ecdc4; }
+
+.score {
+    font-size: 2rem;
+    font-weight: bold;
+    text-align: center;
+    padding: 1rem;
+}
+
+.score.good { color: #4ecdc4; }
+.score.ok { color: #feca57; }
+.score.bad { color: #ff6b6b; }
+
+.summary-text {
+    padding: 1rem;
+    background: #0a0a0f;
+    border-radius: 6px;
+    line-height: 1.6;
+}

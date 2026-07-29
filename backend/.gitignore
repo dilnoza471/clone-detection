@@ -1,0 +1,165 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+pythonenv*
+
+# Virtual Environment
+.venv/
+venv/
+env/
+virtualenv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.iml
+.project
+.pydevproject
+.settings/
+*.sublime-workspace
+*.sublime-project
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+*.ipynb
+*.ipynb_checkpoints
+
+# Data files (large datasets)
+*.csv
+*.json
+*.pkl
+*.pickle
+*.parquet
+*.h5
+*.hdf5
+*.feather
+*.arrow
+*.npy
+*.npz
+data/
+datasets/
+raw_data/
+processed_data/
+input/
+output/
+
+# Model files (large)
+*.pth
+*.pt
+*.ckpt
+*.h5
+*.hdf5
+*.model
+*.weights
+*.onnx
+*.pb
+*.tflite
+*.joblib
+*.dill
+models/
+checkpoints/
+saved_models/
+trained_models/
+
+# Logs and output
+logs/
+*.log
+*.out
+*.err
+results/
+outputs/
+dist/
+build/
+*.egg-info/
+
+# Configuration files with secrets
+.env
+*.secret
+*.key
+*.pem
+*.crt
+*.cer
+*.p12
+*.pfx
+config/local.*
+config/development.*
+config/production.*
+credentials.json
+service-account.json
+oauth.json
+
+# Test and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+*.cover
+coverage.xml
+.junit.xml
+
+# Documentation
+site/
+_docs/
+*.aux
+*.toc
+*.out
+
+# Docker
+.dockerignore
+Dockerfile
+docker-compose.yml
+*.tar.gz
+*.zip
+
+# MLflow
+mlruns/
+mlflow.db
+
+# Git
+*.orig
+*.rej
+*.patch
+*.diff
+
+# OS
+Thumbs.db
+Desktop.ini
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.temp
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+*.mdb
+
+# Environment variables
+.env.local
+.env.production
+.env.development
+
+# Specific to clone detection
+features/
+embeddings/
+vectors/
+fingerprints/
+cache/
+.clonedetection/
+similarity_cache/
+duplicate_reports/

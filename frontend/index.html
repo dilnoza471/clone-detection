@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Clone Agent</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 Code Clone Detector & Reviewer</h1>
+            <p class="subtitle">AI-powered code analysis for clone detection and quality review</p>
+        </header>
+
+        <main>
+            <div class="input-section">
+                <div class="controls">
+                    <select id="language">
+                        <option value="python">Python</option>
+                        <option value="javascript">JavaScript</option>
+                        <option value="java">Java</option>
+                        <option value="cpp">C++</option>
+                    </select>
+                    <div class="action-buttons">
+                        <button id="analyzeBtn" class="primary">🔍 Analyze</button>
+                        <button id="detectOnlyBtn">Detect Clones Only</button>
+                        <button id="reviewOnlyBtn">Review Only</button>
+                        <button id="clearBtn">Clear</button>
+                    </div>
+                </div>
+                
+                <textarea id="codeInput" placeholder="Paste your code here..."></textarea>
+            </div>
+
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Analyzing code...</p>
+            </div>
+
+            <div class="results-section" id="results">
+                <div class="tabs">
+                    <button class="tab active" data-tab="clone-results">Clone Detection</button>
+                    <button class="tab" data-tab="review-results">Code Review</button>
+                    <button class="tab" data-tab="summary">Summary</button>
+                </div>
+
+                <div id="clone-results" class="tab-content active">
+                    <div id="cloneResults"></div>
+                </div>
+
+                <div id="review-results" class="tab-content">
+                    <div id="reviewResults"></div>
+                </div>
+
+                <div id="summary" class="tab-content">
+                    <div id="summaryContent"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
