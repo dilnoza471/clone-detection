@@ -1,23 +1,32 @@
 import os
 from typing import List
-from openai import OpenAI
+from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_openai import ChatOpenAI
 import json
+import re
 from ..models.schemas import ReviewResult, ReviewIssue
 
 class LLMReviewer:
     def __init__(self):
-        # Initialize OpenAI client (or use OpenRouter for more model options)
-        api_key = os.getenv("OPENAI_API_KEY")
+        api_key = "AIzaSyAMEupeis5nqP53rtOiu0NvFi9iWo3RH3w"
         if not api_key:
-            # Fallback to a mock reviewer for demo without API key
+            print("⚠️  No Google API key found. Running in mock mode.")
             self.mock_mode = True
         else:
-            self.client = OpenAI(api_key=api_key)
-            self.mock_mode = False
+            try:
+                self.llm = ChatGoogleGenerativeAI(
+                    model="gemini-pro", 
+                    google_api_key=api_key,
+                    temperature=0.3,
+                    convert_system_message_to_human=True  # Important for Gemini
+                )
+                self.mock_mode = False
+                print("✅ Google Gemini initialized successfully!")
+            except Exception as e:
+                print(f"⚠️  Failed to initialize Gemini: {e}")
+                self.mock_mode = True
     
     def review_code(self, code: str, language: str = "python") -> ReviewResult:
-        """Review code for issues and provide feedback"""
-        
         if self.mock_mode:
             return self._mock_review(code)
         
@@ -31,7 +40,8 @@ class LLMReviewer:
         
         Code:
         {code}
-        Return your review in JSON format with this structure:
+
+        Return ONLY valid JSON with this exact structure (no other text, no markdown):
         {{
             "issues": [
                 {{
@@ -48,19 +58,18 @@ class LLMReviewer:
         """
 
         try:
-            response = self.client.chat.completions.create(
-                model="gpt-3.5-turbo",
-                messages=[
-                    {"role": "system", "content": "You are an expert code reviewer. Output valid JSON."},
-                    {"role": "user", "content": prompt}
-                ],
-                temperature=0.3,
-                response_format={"type": "json_object"}
-            )
+            # For Gemini, use invoke() instead of generate_content()
+            response = self.llm.invoke(prompt)
             
-            data = json.loads(response.choices[0].message.content)
+            # Extract the text from the response
+            response_text = response.content if hasattr(response, 'content') else str(response)
             
-            # Convert to ReviewResult model
+            # Clean the response - extract JSON from markdown if present
+            response_text = self._extract_json(response_text)
+            
+            # Parse the JSON
+            data = json.loads(response_text)
+            
             issues = [
                 ReviewIssue(
                     severity=issue.get("severity", "info"),
@@ -82,6 +91,22 @@ class LLMReviewer:
         except Exception as e:
             print(f"LLM review failed: {e}")
             return self._mock_review(code)
+
+    def _extract_json(self, text: str) -> str:
+        """Extract JSON from text that might contain markdown or extra text"""
+        # Try to find JSON between ```json and ``` or just between ```
+        json_pattern = r'```(?:json)?\s*(\{.*?\})\s*```'
+        match = re.search(json_pattern, text, re.DOTALL)
+        if match:
+            return match.group(1)
+
+        # Try to find a JSON object directly
+        json_pattern = r'\{.*\}'
+        match = re.search(json_pattern, text, re.DOTALL)
+        if match:
+            return match.group(0)
+
+        return text
 
     def _mock_review(self, code: str) -> ReviewResult:
         """Mock review for demo without API key"""
@@ -108,13 +133,44 @@ class LLMReviewer:
                 )
             )
 
-        if len(code.split('\n')) > 50:
+        if "import os" in code and "os.system" in code:
+            issues.append(
+                ReviewIssue(
+                    severity="high",
+                    category="security",
+                    message="Using os.system is risky",
+                    suggestion="Use subprocess module with proper argument handling"
+                )
+            )
+
+        if "while True:" in code and "break" not in code:
+            issues.append(
+                ReviewIssue(
+                    severity="high",
+                    category="logic",
+                    message="Potential infinite loop - no break condition found",
+                    suggestion="Add a proper exit condition or break statement"
+                )
+            )
+
+        if len(code.split('\n')) > 30:
             issues.append(
                 ReviewIssue(
                     severity="medium",
                     category="maintainability",
-                    message="Function is too long",
-                    suggestion="Break it into smaller functions"
+                    message="Function is too long (more than 30 lines)",
+                    suggestion="Break it into smaller, focused functions"
+                )
+            )
+
+        # Check for unused imports (basic check)
+        if "import " in code and "from " in code:
+            issues.append(
+                ReviewIssue(
+                    severity="low",
+                    category="style",
+                    message="Check for unused imports",
+                    suggestion="Remove unused imports to keep code clean"
                 )
             )
 
@@ -128,6 +184,7 @@ class LLMReviewer:
                 )
             )
 
+        # Calculate score based on issues
         score = 100 - len(issues) * 10
         score = max(50, min(100, score))
 

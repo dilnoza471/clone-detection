@@ -140,6 +140,12 @@ textarea:focus {
 .hidden {
     display: none;
 }
+.clone-results, .review-results {
+    max-height: none;  /* Remove height limit */
+    overflow: visible; /* Show all content */
+    white-space: pre-wrap; /* Preserve formatting */
+    word-break: break-all;
+}
 
 .results-section {
     margin-top: 2rem;
@@ -189,6 +195,10 @@ textarea:focus {
     border-radius: 6px;
     margin-bottom: 1rem;
     border-left: 4px solid #6c63ff;
+    max-height: none;  /* Remove height limit */
+    overflow: visible; /* Show all content */
+    white-space: pre-wrap; /* Preserve formatting */
+    word-break: break-all;
 }
 
 .clone-item .type {

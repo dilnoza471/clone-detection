@@ -59,7 +59,7 @@ async def detect_clones_only(request: DetectionRequest):
         )
         
         return {
-            "clones": clones,
+            "clones": clones | [],
             "processing_time": time.time() - start_time
         }
         
